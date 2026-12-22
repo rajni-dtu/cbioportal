@@ -170,7 +170,7 @@ public class ColumnStoreStudyController {
     // authorized study count, not the number of items on the current page.
     int totalCount = studies.size();
     if (pageSize != null) {
-      long offset = (long) pageSize * pageNumber;
+      long offset = (long) pageSize * (pageNumber != null ? pageNumber : 0);
       int fromIndex = (int) Math.min(offset, studies.size());
       int toIndex = (int) Math.min(offset + pageSize, studies.size());
       studies = studies.subList(fromIndex, toIndex);

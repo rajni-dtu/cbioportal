@@ -274,7 +274,7 @@ class ColumnStoreStudyControllerTest {
   // --------------------------------------------------------------------------
 
   /**
-   * {@code pageNumber=0} must be treated as page 1 (offset 0) for backward compatibility and must
+   * {@code pageNumber=0} must return the first page (offset 0) and must
    * NOT throw an {@link IllegalArgumentException}.
    */
   @Test
@@ -312,25 +312,6 @@ class ColumnStoreStudyControllerTest {
     assertThat(body.get(9).studyId()).isEqualTo("study-19");
   }
 
-  // --------------------------------------------------------------------------
-  // Second page — the primary regression test
-  // --------------------------------------------------------------------------
-
-  /**
-   * {@code pageNumber=2, pageSize=10} must skip the first 10 items and return items 10–19.
-   *
-   * <p>This is the key regression test: the old {@code stream().limit(pageSize)} ignored {@code
-   * pageNumber} entirely and always returned "study-0" … "study-9".
-   */
-  @Test
-  void getAllStudies_pageNumber2_returnsSecondPage() {
-    ResponseEntity<List<CancerStudyMetadataDTO>> response =
-        controller.getAllStudies(null, ProjectionType.SUMMARY, null, 10, 2, Direction.ASC);
-    List<CancerStudyMetadataDTO> body = response.getBody();
-    assertThat(body).hasSize(5);
-    assertThat(body.get(0).studyId()).isEqualTo("study-20");
-    assertThat(body.get(4).studyId()).isEqualTo("study-24");
-  }
 
   // --------------------------------------------------------------------------
   // Last partial page
