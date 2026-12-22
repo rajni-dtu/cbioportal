@@ -299,6 +299,7 @@ class ColumnStoreStudyControllerTest {
     assertThat(body.get(0).studyId()).isEqualTo("study-0");
     assertThat(body.get(9).studyId()).isEqualTo("study-9");
   }
+  
 /** Explicit {@code pageNumber=1} must return the second page (studies 10–19). */
   @Test
   void getAllStudies_pageNumber1_returnsSecondPage() {
