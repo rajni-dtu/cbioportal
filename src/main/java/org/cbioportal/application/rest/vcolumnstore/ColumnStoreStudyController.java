@@ -39,7 +39,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 /**
  * REST controller for managing and retrieving cancer study metadata from a column-store data
  * source.
@@ -105,8 +104,7 @@ public class ColumnStoreStudyController {
    *     optional.
    * @param pageSize the maximum number of items to return per page. When {@code null}, all results
    *     are returned. Must be between {@code 1} and {@link PagingConstants#MAX_PAGE_SIZE}.
-   * @param pageNumber the 1-based page number to return. {@code null} and {@code 0} are both
-   *     treated as page 1 for backward compatibility. Must be {@code >= 0}.
+   * @param pageNumber the 0-based page number to return. Defaults to page 0. Must be {@code >= 0}.
    * @param direction the direction of the sort. Defaults to {@link Direction#ASC}.
    * @return a {@link ResponseEntity} containing a list of {@link CancerStudyMetadataDTO} objects
    *     and an HTTP status code {@link HttpStatus#OK}. When {@value
@@ -146,7 +144,7 @@ public class ColumnStoreStudyController {
           Integer pageSize,
       @Parameter(description = "Page number of the result list")
           @Min(PagingConstants.MIN_PAGE_NUMBER)
-          @RequestParam(required = false)
+          @RequestParam(defaultValue = "0")
           Integer pageNumber,
       @Parameter(description = "Direction of the sort") @RequestParam(defaultValue = "ASC")
           Direction direction) {
@@ -165,14 +163,13 @@ public class ColumnStoreStudyController {
     // removes studies the caller cannot read). True DB-level pagination is not yet possible here
     // because the authorized study set is only known after @PostFilter runs.
     //
-    // pageNumber is 1-based. Values <= 0 and null are treated as page 1 (offset 0) for backward
-    // compatibility. Long arithmetic prevents overflow when pageSize * pageNumber is large.
+    // pageNumber is 0-based. Page 0 returns the first page, page 1 returns the second page,
+    // and so on. Long arithmetic prevents overflow when pageSize * pageNumber is large.
     // Capture total count before pagination so META headers report the full
     // authorized study count, not the number of items on the current page.
     int totalCount = studies.size();
     if (pageSize != null) {
-      long offset =
-          (pageNumber != null && pageNumber > 0) ? (long) pageSize * (pageNumber - 1) : 0L;
+      long offset = (long) pageSize * pageNumber;
       int fromIndex = (int) Math.min(offset, studies.size());
       int toIndex = (int) Math.min(offset + pageSize, studies.size());
       studies = studies.subList(fromIndex, toIndex);
