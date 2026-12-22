@@ -274,8 +274,8 @@ class ColumnStoreStudyControllerTest {
   // --------------------------------------------------------------------------
 
   /**
-   * {@code pageNumber=0} must return the first page (offset 0) and must
-   * NOT throw an {@link IllegalArgumentException}.
+   * {@code pageNumber=0} must return the first page (offset 0) and must NOT throw an {@link
+   * IllegalArgumentException}.
    */
   @Test
   void getAllStudies_pageNumberZero_treatedAsFirstPage() {
@@ -311,7 +311,6 @@ class ColumnStoreStudyControllerTest {
     assertThat(body.get(0).studyId()).isEqualTo("study-10");
     assertThat(body.get(9).studyId()).isEqualTo("study-19");
   }
-
 
   // --------------------------------------------------------------------------
   // Last partial page
