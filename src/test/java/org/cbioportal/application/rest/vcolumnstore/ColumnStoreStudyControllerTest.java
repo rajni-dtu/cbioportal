@@ -299,8 +299,8 @@ class ColumnStoreStudyControllerTest {
     assertThat(body.get(0).studyId()).isEqualTo("study-0");
     assertThat(body.get(9).studyId()).isEqualTo("study-9");
   }
-  
-/** Explicit {@code pageNumber=1} must return the second page (studies 10–19). */
+
+  /** Explicit {@code pageNumber=1} must return the second page (studies 10–19). */
   @Test
   void getAllStudies_pageNumber1_returnsSecondPage() {
     ResponseEntity<List<CancerStudyMetadataDTO>> response =
@@ -325,7 +325,7 @@ class ColumnStoreStudyControllerTest {
   @Test
   void getAllStudies_pageNumber2_returnsSecondPage() {
     ResponseEntity<List<CancerStudyMetadataDTO>> response =
-    controller.getAllStudies(null, ProjectionType.SUMMARY, null, 10, 2, Direction.ASC);
+        controller.getAllStudies(null, ProjectionType.SUMMARY, null, 10, 2, Direction.ASC);
     List<CancerStudyMetadataDTO> body = response.getBody();
     assertThat(body).hasSize(5);
     assertThat(body.get(0).studyId()).isEqualTo("study-20");
